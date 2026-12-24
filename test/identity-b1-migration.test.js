@@ -244,7 +244,7 @@ test('B1 rollback is written down in docs/DEPLOY.md', () => {
 // ---- row 6: back-compat (replica) ----------------------------------------------------------------------------------
 
 // row 6.2
-test('B1 back-compat: the proj replica (rsync copy of the migrated dir) reads the new format without migrating again', async () => {
+test('B1 back-compat: the standby replica (rsync copy of the migrated dir) reads the new format without migrating again', async () => {
   const { d, x } = await migrated()
   let primary
   try { primary = await x.ids() } finally { await x.stop() }
