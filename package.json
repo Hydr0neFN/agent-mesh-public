@@ -1,6 +1,7 @@
 {
   "name": "agent-mesh",
   "version": "0.1.0",
+  "license": "MIT",
   "description": "Message Claude Code sessions across machines over a Tailscale tailnet",
   "private": true,
   "type": "module",

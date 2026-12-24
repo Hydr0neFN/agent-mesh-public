@@ -165,7 +165,7 @@ npm run test:e2e            # hub, MCP servers and phone page in a headless brow
 
 ## 授權
 
-這個 repo 沒有 LICENSE 檔。
+授權 MIT，見 [LICENSE](LICENSE)。附帶的 Mermaid 照它[自己的授權](hub/vendor/mermaid-13.0.0.LICENSE)。
 
 ## 免責聲明
 

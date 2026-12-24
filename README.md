@@ -208,7 +208,7 @@ are in `test/live/`. CI skips the browser tests: how to check a change by use is
 
 ## License
 
-No LICENSE file in this repository.
+MIT License, see [LICENSE](LICENSE). The bundled Mermaid keeps its [own license](hub/vendor/mermaid-13.0.0.LICENSE).
 
 ## Disclaimer
 
