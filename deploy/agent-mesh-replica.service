@@ -1,0 +1,31 @@
+# Pull the hub state (pages + queue + config) from the other Pi over the tailnet (S3.4).
+# "State" is the whole state dir, so everything the phone ingress (remote_host) needs comes along:
+# hub.json (remote_host, remote_phone_node, ...), hub/remote.json (passkeys + hashed login sessions),
+# hub/vapid.json (push keys), hub/push-subs.json, hub/audit.jsonl, hub/blobs/ and hub/activity.jsonl.
+# `rsync -a` keeps the modes (0600 for the secrets stay 0600) and, as root, the numeric owner; systemd
+# re-chowns a StateDirectory to the service's DynamicUser when the hub starts. Verify it with
+# test/live/s3-failover-drill.sh (it checks mode, owner and that the standby hub serves the phone login).
+# Transient *.tmp files (atomic-write leftovers) are not copied.
+# Installed on the standby; `mesh failover` also starts it once for a final pull.
+# /etc/agent-mesh/replica.env: REPLICA_SOURCE=<other Pi's tailnet name or 100.x IP>
+# Runs as root because the hub's DynamicUser state lives in /var/lib/private/agent-mesh.
+# Uses its own key /root/.ssh/id_agent_mesh_replica; the other Pi authorizes it read-only with
+#   command="/usr/bin/rrsync -ro /var/lib/private/agent-mesh",restrict ssh-ed25519 ... agent-mesh-replica
+# so the key can only read the hub state (see docs/DEPLOY.md).
+# Never runs while the local hub is active (it would overwrite live state).
+[Unit]
+Description=agent-mesh: replicate hub state from the other Pi over the tailnet
+Wants=network-online.target tailscaled.service
+After=network-online.target tailscaled.service
+ConditionPathExists=/etc/agent-mesh/replica.env
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/agent-mesh/replica.env
+ExecCondition=/bin/sh -c '! systemctl is-active --quiet agent-mesh.service'
+# Skip (never --delete local state) when the source has no hub state yet, e.g. an empty standby.
+ExecCondition=/usr/bin/rsync --list-only -e "ssh -i /root/.ssh/id_agent_mesh_replica -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20" root@${REPLICA_SOURCE}:./hub.json
+ExecStart=/usr/bin/rsync -a --delete --exclude=*.tmp -e "ssh -i /root/.ssh/id_agent_mesh_replica -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20" root@${REPLICA_SOURCE}:./ /var/lib/private/agent-mesh/
+ProtectHome=read-only
+PrivateTmp=yes
+NoNewPrivileges=yes

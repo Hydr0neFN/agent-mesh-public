@@ -1,0 +1,27 @@
+{
+  "name": "agent-mesh",
+  "version": "0.1.0",
+  "description": "Message Claude Code sessions across machines over a Tailscale tailnet",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "mesh": "bin/mesh.js",
+    "mesh-agentd": "bin/mesh-agentd.js"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "hub": "node bin/mesh.js hub",
+    "test:acceptance": "node --test --test-concurrency=4 \"test/acceptance/*.test.js\"",
+    "test:regression": "node --test --test-concurrency=4 \"test/regression/*.test.js\"",
+    "test:e2e": "node --test --test-concurrency=3 \"test/e2e/*.test.js\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.64.1"
+  }
+}

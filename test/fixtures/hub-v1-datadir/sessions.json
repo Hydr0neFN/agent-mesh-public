@@ -1,0 +1,63 @@
+{
+  "pc/dev": {
+    "node": "pc",
+    "session": "dev",
+    "user": "pc@example.com",
+    "mode": "mcp",
+    "session_id": "sid-dev-1",
+    "token_hash": "540719db85ed6321f9a0e25b80f4b16f9dad8ab030ed039de593529d5e959f4b",
+    "derived": false,
+    "renotify_ms": 300000,
+    "poll_wait_s": 25,
+    "registered_at": 1792490401000,
+    "last_seen": 1792490407000,
+    "offline": false,
+    "last_token_at": 1792490418000
+  },
+  "pc/ops": {
+    "node": "pc",
+    "session": "ops",
+    "user": "pc@example.com",
+    "mode": "mcp",
+    "session_id": "sid-ops-1",
+    "token_hash": "58f07ae18f2217adc059b75e9e117f3ab3c9b194a4457be98926e0c35c4dce21",
+    "derived": false,
+    "renotify_ms": 300000,
+    "poll_wait_s": 25,
+    "registered_at": 1792490402000,
+    "last_seen": 1792490402000,
+    "offline": false,
+    "last_token_at": 1792490420000
+  },
+  "mac/src": {
+    "node": "mac",
+    "session": "src",
+    "user": "mac@example.com",
+    "mode": "mcp",
+    "session_id": "sid-src-1",
+    "token_hash": "331144a7e6cce37eac08dbe3acf4124f4fe9ae3fa66f75787e3ad7b1ca0d8837",
+    "derived": false,
+    "renotify_ms": 300000,
+    "poll_wait_s": 25,
+    "registered_at": 1792490403000,
+    "last_seen": 1792490403000,
+    "offline": false,
+    "last_token_at": 1792490411000
+  },
+  "phone/mobile": {
+    "chat": true,
+    "node": "phone",
+    "session": "mobile",
+    "user": "passkey",
+    "mode": "mcp",
+    "session_id": "web-phone",
+    "token_hash": "af55eb4b6d73dc80a4550804c885df69bcba9b19a37681e96ac1c23946c95600",
+    "derived": false,
+    "renotify_ms": 300000,
+    "poll_wait_s": 0,
+    "registered_at": 1792490404000,
+    "last_seen": 1792490404000,
+    "offline": false,
+    "last_token_at": 1792490417000
+  }
+}

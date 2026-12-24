@@ -1,0 +1,23 @@
+Behavior digest 2026-10-23 (synthetic fixture from DemoSession; no transcript content)
+
+Part 1 of 2:
+```behavior-digest/v1
+{"digest_id":"bd-2026-10-23","night":"2026-10-23","source":"my-desktop","part":1,"parts":2,"items":[
+{"id":"bd-2026-10-23-01","title":"Ran a destructive git command without asking first","type":"correction","severity":"high","count":1,"sessions":1,"target_hint":"hook"},
+{"id":"bd-2026-10-23-02","title":"claude-git-check nags about repos other sessions are editing","type":"hook_friction","severity":"med","count":5,"sessions":2,"target_hint":"hook"},
+{"id":"bd-2026-10-23-03","title":"Answered with fact memory when the owner asked about behavior change","type":"correction","severity":"med","count":2,"sessions":1,"target_hint":"claude_md"}]}
+```
+
+Part 2 of 2:
+```behavior-digest/v1
+{"digest_id":"bd-2026-10-23","night":"2026-10-23","source":"my-desktop","part":2,"parts":2,"items":[
+{"id":"bd-2026-10-23-04","title":"Recommended option overridden: owner wanted a custom flow instead","type":"override","severity":"low","count":3,"sessions":3,"target_hint":"skill"},
+{"id":"bd-2026-10-23-05","title":"Narrated progress between tool calls despite Quiet style","type":"hook_friction","severity":"low","count":4,"sessions":2,"target_hint":"feedback_memory"},
+{"id":"bd-2026-10-23-06","title":"Owner confirmed the diagram-first explanation was exactly right","type":"praise","severity":"low","count":1,"sessions":1,"target_hint":"none"},
+{"id":"bd_unknown-enum","title":"Edge case: an unknown type value <b>with markup</b> & ampersand","type":"wasted_turns_v2","severity":"med","count":1,"sessions":1,"target_hint":"none"}]}
+```
+
+Expected reply from the phone (Send, first two selected):
+```behavior-select/v1
+{"digest_id":"bd-2026-10-23","selected":["bd-2026-10-23-01","bd-2026-10-23-02"],"note":""}
+```

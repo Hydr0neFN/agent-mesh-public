@@ -1,0 +1,6 @@
+node_modules/
+.handoffs/
+.claude/
+
+# dated holding dirs for files moved out of the way (never shipped)
+trash_*/

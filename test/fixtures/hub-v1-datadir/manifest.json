@@ -1,0 +1,40 @@
+{
+  "T0F": 1792490400000,
+  "sessions": {
+    "dev": {
+      "session_id": "sid-dev-1",
+      "token": "JT4J83mS9HNd8CDhtCPE7RJ_oIkvLlVhVPvmM5_4CJo"
+    },
+    "ops": {
+      "session_id": "sid-ops-1",
+      "token": "9O7rhYx_GU_L4LmjJr35RSayQ80ehmURpxIE47fE3W4"
+    },
+    "src": {
+      "session_id": "sid-src-1",
+      "token": "VLs3P4i5LV03tL4F75uSAZk0MIn39Kku5a7RwgPh1d4"
+    },
+    "mobile": {
+      "session_id": "web-phone",
+      "token": "Mo1h2yAGBTEo0Qxnu7FhULDtQ4XnDZMN8HuF4kb8umk"
+    }
+  },
+  "msgs": {
+    "m1": "mvgii8awb9f6fef5f861d779",
+    "m2": "mvgii92o1545d155e3b368b0",
+    "m3": "mvgiibe002e9c32d6f25a5cd",
+    "m4": "mvgiicxk54cafbc8366b762b",
+    "m5": "mvgiidpc2ba47f420e71e0f0"
+  },
+  "asks": {
+    "a1": "ask_mvgiieh431130863fe06",
+    "a2": "ask_mvgiif8wb7ad3c952275",
+    "a3": "ask_mvgiigsg4e7ba790aed0",
+    "a4": "ask_mvgiij3seff0b2030f8d"
+  },
+  "counts": {
+    "sessions": 4,
+    "messages": 7,
+    "asks": 4,
+    "chat": 1
+  }
+}

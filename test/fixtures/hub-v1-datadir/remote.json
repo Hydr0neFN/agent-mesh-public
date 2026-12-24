@@ -1,0 +1,31 @@
+{
+  "credentials": [
+    {
+      "id": "NmratW-zI3DqP_zdCO6rWZctoNahnEAakUvmDXHmVmE",
+      "alg": -7,
+      "jwk": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "Z3k-UIhvnYnzmnPQamm_f6brNaJRGA90wAkWUqa8st0",
+        "y": "y98ujyPj40iHztlLCxybwYpDMI_SaQxAJpAcOi0kDE0"
+      },
+      "signCount": 1,
+      "node": "phone",
+      "name": "test phone",
+      "created": 1792490400000,
+      "last_used": 1792490400000
+    }
+  ],
+  "sessions": [
+    {
+      "h": "5132fc9b25e534bc394389ff154c720adb19ba20160b5a321154eb5ab017cd07",
+      "node": "phone",
+      "cred": "NmratW-zI3DqP_zdCO6rWZctoNahnEAakUvmDXHmVmE",
+      "created": 1792490400000,
+      "last": 1792490400000,
+      "issued": 1792490400000,
+      "asserted": 1792490400000,
+      "ua": ""
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+# agent-mesh hub + mesh pages (S3.1). Install to /etc/systemd/system/agent-mesh.service.
+# hub-1: enabled + running. standby box: installed but disabled (cold standby).
+# /etc/agent-mesh/env must set MESH_HUB_LISTEN=<this Pi's tailnet IP>:7710 (see docs/DEPLOY.md).
+[Unit]
+Description=agent-mesh hub (tailnet mailbox) and mesh pages (loopback, behind cloudflared)
+Wants=network-online.target tailscaled.service
+After=network-online.target tailscaled.service
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/agent-mesh/env
+Environment=MESH_HOME=/var/lib/agent-mesh
+Environment=MESH_DATA_DIR=/var/lib/agent-mesh/hub
+Environment=MESH_HUB_CONFIG=/var/lib/agent-mesh/hub.json
+Environment=MESH_PAGES_LISTEN=127.0.0.1:7711
+Environment=MESH_TAILSCALE_CLI=/usr/bin/tailscale
+ExecStart=/usr/bin/node /opt/agent-mesh/hub/meshd.js
+Restart=on-failure
+RestartSec=5
+
+# Hardening
+DynamicUser=yes
+StateDirectory=agent-mesh
+StateDirectoryMode=0700
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=no
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0077
+MemoryMax=256M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target
